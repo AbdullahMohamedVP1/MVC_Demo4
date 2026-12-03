@@ -38,7 +38,7 @@ namespace MVC_Demo_S04
 
             // Create the configured database and apply pending migrations at startup.
             // This is safe for an empty local development database and prevents the
-            // first request from failing simply because migrations were not applied.
+            // first request from failing simply because migrations were not applied
             using (var scope = app.Services.CreateScope())
             {
                 var dbContext = scope.ServiceProvider.GetRequiredService<GymDbContext>();
@@ -73,7 +73,6 @@ namespace MVC_Demo_S04
             - Singelton -> Not allowed -> Scoped
             - Scoped -> Scoped
             - Scoped -> allowed -> Singelton
-            
             */
         }
     }
