@@ -4,6 +4,7 @@ using MVC_Demo_S04.Services.Interfaces;
 using MVC_Demo_S04.Contexts;
 using MVC_Demo_S04.Repositories.Classes;
 using MVC_Demo_S04.Repositories.Interfaces;
+using MVC_Demo_S04.Mapping;
 
 namespace MVC_Demo_S04
 {
@@ -26,6 +27,8 @@ namespace MVC_Demo_S04
                 options.UseSqlServer(connectionString,
                     sqlOptions => sqlOptions.EnableRetryOnFailure());
             });
+
+            builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();

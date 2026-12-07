@@ -28,21 +28,32 @@ namespace MVC_Demo_S04.Repositories.Classes
 
         public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default) => await _dbContext.Members.AsNoTracking().ToListAsync(ct);
 
-        public async Task<Member?> GetMemberWithCurrentOrUpcomingMembershipAsync(int id, DateTime now, CancellationToken ct)
+        public async Task<Member?> GetMemberWithCurrentOrUpcomingMembershipAsync(int id, DateTime now, CancellationToken ct = default)
         {
             return await _dbContext.Members.AsNoTracking()
             .Include(m => m.MemberSubscriptions
-            .Where(ms => ms.EndDate > now))
-            .OrderBy(ms => ms.StartDate)
-            .Take(1)
+                .Where(ms => ms.EndDate > now)
+                .OrderBy(ms => ms.StartDate)
+                .Take(1))
             .ThenInclude(ms => ms.Plan)
             .FirstOrDefaultAsync(m => m.Id == id, ct);
         }
+        public async Task<Member?> GetByIdAsync(int id, CancellationToken ct = default)
+            => await _dbContext.Members.FirstOrDefaultAsync(m => m.Id == id, ct);
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default) => await SaveAsync(ct);
+
+        public async Task<int> DeleteAsync(Member entity, CancellationToken ct = default)
+        {
+            _dbContext.Members.Remove(entity);
+            return await SaveAsync(ct);
+        }
+
         private async Task<int> SaveAsync(CancellationToken ct)
         {
             try
             {
-                return await _dbContext.SaveChangesAsync();
+                return await _dbContext.SaveChangesAsync(ct);
             }
             catch (DbUpdateException ex)
             {
